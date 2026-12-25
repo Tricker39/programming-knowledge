@@ -10,11 +10,11 @@
 
 ::: tip 兼容性注意
 
-Vite 需要 [Node.js](https://nodejs.org/) 版本 14.18+，16+。然而，有些模板需要依赖更高的 Node 版本才能正常运行，当你的包管理器发出警告时，请注意升级你的 Node 版本。
+Vite 需要 [Node.js](https://nodejs.org/) 版本 ^22.18.0 || >=24.12.0。然而，有些模板需要依赖更高的 Node 版本才能正常运行，当你的包管理器发出警告时，请注意升级你的 Node 版本。
 
 :::
 
-我使用的 nodejs 版本是 `v20.13.1`。
+我使用的 nodejs 版本是 `v24.21.0`。
 
 > [!TIP] 推荐的 vscode 插件
 >
@@ -25,7 +25,7 @@ Vite 需要 [Node.js](https://nodejs.org/) 版本 14.18+，16+。然而，有些
 ## 搭建 Vite 项目
 
 ```bash:no-line-numbers
-$ pnpm create vite
+pnpm create vue@latest
 ```
 
 ### 完整的目录结构
@@ -34,120 +34,76 @@ $ pnpm create vite
 .
 ├─ .vscode
 │ └─ extensions.json
+├─ e2e
+│ ├─ tsconfig.json
+│ └─ vue.spec.ts
 ├─ node_modules
 ├─ public
-│ └─ vite.svg
+│ └─ favicon.ico
 ├─ src
 │ ├─ assets
-│ │ └─ vue.svg
+│ │ ├─ base.css
+│ │ ├─ logo.svg
+│ │ └─ main.css
 │ ├─ components
-│ │ └─ HelloWorld.vue
-│ ├─ main.ts
+│ │ ├─ __test__
+│ │ │  └─ HelloWorld.spec.ts
+│ │ ├─ icons
+│ │ │  ├─ IconCommunity.vue
+│ │ │  ├─ IconDocumentation.vue
+│ │ │  ├─ IconEcosystem.vue
+│ │ │  ├─ IconSupport.vue
+│ │ │  └─ IconTooling.vue
+│ │ ├─ HelloWorld.vue
+│ │ ├─ TheWelcome.vue
+│ │ └─ WelcomeItem.vue
+│ ├─ router
+│ │ └─ index.ts
+│ ├─ stores
+│ │ └─ counter.ts
+│ ├─ views
+│ │ ├─ AboutView.vue
+│ │ └─ HomeView.vue
 │ ├─ App.vue
-│ ├─ style.css
-│ └─ vite-env.d.ts
+│ └─ main.ts
+├─ .editorconfig
+├─ .gitattributes
 ├─ .gitignore
+├─ .oxfmtrc.json
+├─ .oxlintrc.json
+├─ env.d.ts
+├─ eslint.config.ts
 ├─ index.html
 ├─ package.json
+├─ playwright.config.ts
 ├─ pnpm-lock.yaml
+├─ pnpm-workspace.yaml
 ├─ README.md
+├─ tsconfig.app.json
 ├─ tsconfig.json
 ├─ tsconfig.node.json
-└─ vite.config.ts
+├─ tsconfig.vitest.json
+├─ vite.config.ts
+└─ vitest.config.ts
 
 ```
 
 ### 运行项目
 
 ```bash:no-line-numbers
-$ pnpm install
-$ pnpm dev
+pnpm install
+pnpm dev
 ```
 
 看到这个界面就说明项目启动成功了。
 
-[![项目预览](https://s21.ax1x.com/2024/06/01/pkGkNUf.md.png)](https://imgse.com/i/pkGkNUf)
-
-## 项目配置
-
-安装 `@types/node` 依赖
-
-```bash:no-line-numbers
-$ pnpm add @types/node -D
-```
-
-### 修改 `tsconfig.json` 文件
-
-打开 `tsconfig.json` 文件，在 `compilerOptions` 下面添加以下配置。
-
-```json:no-line-numbers
-{
-  "compilerOptions": {
-    // ...
-    "baseUrl": ".", // [!code ++]
-    "paths": { // [!code ++]
-      "@/*": ["src/*"] // [!code ++]
-    } // [!code ++]
-  },
-  // ...
-}
-```
-
-### 修改配置
-
-打开根目录下的 `vite.config.ts` 文件，我们可以看到默认的配置，我们将进行简单的配置修改。
-
-```ts
-import { defineConfig } from 'vite';
-import vue from '@vitejs/plugin-vue';
-import path from 'path'; // [!code ++]
-
-// https://vitejs.dev/config/
-export default defineConfig({
-  plugins: [vue()],
-  // prettier-ignore
-  resolve: { // [!code ++]
-    alias: [ // [!code ++]
-      { // [!code ++]
-        find: '@', // [!code ++]
-        replacement: path.resolve(__dirname, './src') , // [!code ++]
-      }, // [!code ++]
-    ], // [!code ++]
-  }, // [!code ++]
-  // prettier-ignore
-  server: { // [!code ++]
-    port: 3000, // [!code ++]
-    strictPort: true, // [!code ++]
-    open: true, // [!code ++]
-  }, // [!code ++]
-});
-```
-
-## 修改 `src/main.ts` 文件
-
-将 `src/main.ts` 文件的内容替换为以下内容：
-
-```ts
-import { createApp } from 'vue';
-import App from './App.vue';
-import './style.css';
-
-async function bootstrap() {
-  const app = createApp(App);
-
-  app.mount('#app', true);
-
-  console.log('🚀 ~ bootstrap ~ vue3 app 加载完成！');
-}
-
-void bootstrap();
-```
-
-至此，我们已经完成了项目的基本配置。
+![项目预览](https://pic1.imgdb.cn/i/035K7jnexeiEhvwaQoVTHb.png)
 
 ## 参考资料
 
 ::: details 参考资料
+
+[Vue 官方文档](https://cn.vuejs.org/)
 
 [Vite 官方文档](https://cn.vitejs.dev/)
 
