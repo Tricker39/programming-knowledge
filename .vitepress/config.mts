@@ -129,6 +129,8 @@ const sidebarScaffold = () => {
       items: [
         { text: 'Vue3 开发模板（一）', link: '/scaffold/chapter-1' },
         { text: 'Vue3 开发模板（二）', link: '/scaffold/chapter-2' },
+        { text: 'Vue3 开发模板（三）', link: '/scaffold/chapter-3' },
+        { text: 'Vue3 开发模板（四）', link: '/scaffold/chapter-4' },
       ],
     },
   ];
