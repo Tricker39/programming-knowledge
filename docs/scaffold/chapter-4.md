@@ -10,7 +10,7 @@
 pnpm add unplugin-auto-import -D
 ```
 
-在根目录下创建 `types` 文件夹，存放 `.d.ts` 文件
+在 `src` 目录下创建 `types` 文件夹，存放 `.d.ts` 文件
 
 修改 `vite.config.ts` 文件，配置插件
 
@@ -26,7 +26,7 @@ export default defineConfig({
     // ...
     AutoImport({ // [!code ++]
       imports: ['vue', 'vue-router'], // [!code ++]
-      dts: 'types/auto-imports.d.ts', // [!code ++]
+      dts: 'src/types/auto-imports.d.ts', // [!code ++]
     }, // [!code ++]
   ],
   // ...
@@ -60,7 +60,7 @@ export default defineConfig({
       extensions: ['vue'], // [!code ++]
       deep: true, // [!code ++]
       resolvers: [], // [!code ++]
-      dts: 'types/components.d.ts', // [!code ++]
+      dts: 'src/types/components.d.ts', // [!code ++]
       directoryAsNamespace: true, // [!code ++]
       globalNamespaces: [], // [!code ++]
       directives: true, // [!code ++]
