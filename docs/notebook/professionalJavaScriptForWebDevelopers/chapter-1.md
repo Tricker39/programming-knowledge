@@ -2,7 +2,7 @@
 
 > [JavaScript高级程序设计 (第4版)](https://tricker-nas.cn88.ug.link/filemgr/share-download/?id=06d86e78b6e2404cb4f1e2db99639190)
 
-## 1.1 历史回顾
+## 历史回顾
 
 
 ::: timeline 1995年
@@ -26,7 +26,7 @@
 
 :::
 
-## 1.2 JavaScript实现 
+## JavaScript实现 
 
 完整的`JavaScript`实现包含以下几个部分
 
@@ -34,7 +34,7 @@
 - 文档对象模型（DOM） 
 - 浏览器对象模型（BOM） 
 
-### 1.2.1 ECMAScript
+### ECMAScript
 
 ECMAScript定义什么？（不涉及浏览器）
 
@@ -46,11 +46,11 @@ ECMAScript定义什么？（不涉及浏览器）
 - 操作符
 - 全局对象 
 
-### 1.2.2 DOM 
+### DOM 
 
 `DOM`将整个`HTML`(`XML`)抽象为一组分层节点，`DOM`通过创建表示文档的树，让开发者可以随心所欲地控制网页的内容和结构。
 
-### 1.2.3 BOM
+### BOM
 
 BOM主要针对浏览器窗口和子窗口（frame），也通常把任何特定于浏览器的
 扩展都归在BOM的范畴内：
@@ -64,11 +64,7 @@ BOM主要针对浏览器窗口和子窗口（frame），也通常把任何特定
 - 对cookie的支持
 - 其他自定义对象，如XMLHttpRequest和IE的ActiveXObject
 
-## 1.3 JavaScript版本
-
-做个基础了解就好
-
-## 1.4 小结
+## 小结
 
 JavaScript是一门用来与网页交互的脚本语言，包含以下三个组成部分：
 
