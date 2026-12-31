@@ -14,5 +14,14 @@
     "author": "读书笔记",
     "year": "2024",
     "url": "/notebook/relearn-js/chapter-1"
+  },
+  {
+    "media": "https://pic2.imgdb.cn/i/035OI0gnqSoz9pW5fW7vwx.webp",
+    "title": "JavaScript高级程序设计 (第4版)",
+    "type": "js",
+    "author": "[美]马特·弗里斯比（Matt Frisbie）",
+    "year": "2020",
+    "url": "/notebook/professionalJavaScriptForWebDevelopers/chapter-1",
+    "bookLink": "https://tricker-nas.cn88.ug.link/filemgr/share-download/?id=06d86e78b6e2404cb4f1e2db99639190"
   }
 ]

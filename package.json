@@ -6,6 +6,7 @@
     "sass": "^1.75.0",
     "unocss": "^0.62.4",
     "vitepress": "^1.0.1",
+    "vitepress-markdown-timeline": "^1.2.2",
     "vue": "^3.4.22"
   },
   "type": "module",

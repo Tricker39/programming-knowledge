@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv  } from 'vitepress';
 import { resolve } from 'path';
 import UnoCSS from 'unocss/vite';
+import timeline from 'vitepress-markdown-timeline';
 
 const baseUrl = process.env.NODE_ENV === 'production' && process.env.DEVELOP_PLATFORM === 'github' ? '/programming-knowledge' : '';
 
@@ -161,6 +162,17 @@ const sidebarNotebookRelearnJs = () => {
     },
   ];
 };
+const sidebarNotebookProfessionalJavaScriptForWebDevelopers = () => {
+  return [
+    {
+      text: 'JavaScript高级程序设计 (第4版)',
+      collapsed: true,
+      items: [
+        { text: '1.什么是JavaScript', link: '/notebook/professionalJavaScriptForWebDevelopers/chapter-1' },
+      ],
+    },
+  ];
+};
 // #endregion
 
 // https://vitepress.dev/reference/site-config
@@ -201,6 +213,10 @@ export default defineConfig({
     image: {
       // 默认禁用图片懒加载
       lazyLoading: true,
+    },
+    config: (md) => {
+      // @ts-ignore
+        md.use(timeline);
     },
   },
 
@@ -300,6 +316,7 @@ export default defineConfig({
       '/scaffold': sidebarScaffold(),
       '/notebook/http': sidebarNotebookHttp(),
       '/notebook/relearn-js': sidebarNotebookRelearnJs(),
+      '/notebook/professionalJavaScriptForWebDevelopers': sidebarNotebookProfessionalJavaScriptForWebDevelopers(),
     },
   },
 });

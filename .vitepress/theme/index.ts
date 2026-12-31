@@ -10,7 +10,10 @@ import Music from '../../components/Music.vue';
 import Weather from '../../components/Weather.vue';
 import './vars.css';
 import './custom.scss';
+// @ts-ignore
 import 'uno.css';
+// @ts-ignore
+import "vitepress-markdown-timeline/dist/theme/index.css";
 
 export default {
   extends: DefaultTheme,
